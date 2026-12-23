@@ -133,18 +133,12 @@
         <img class="illustration" src="art/map.webp" alt="" width="172" height="188">
       </div>
       <p class="caution"><strong>This can’t confirm or rule out ADHD.</strong> Stress, poor sleep, anxiety and depression can cause similar difficulties. Only a trained specialist can diagnose ADHD.</p>
-      <div class="breakdown">
-        <div>
-          <h2>Your answers</h2>
-          <p>These counts show what you marked <strong>Often</strong> or <strong>Very often</strong>. We left out skips.</p>
-          <div id="counts"></div>
-          <button class="text-link" data-open="guide" id="scoring" aria-haspopup="dialog">How we work this out</button>
-        </div>
-        <div>
-          <h2>What you can do next</h2>
-          <div id="advice"></div>
-        </div>
-      </div>
+      <section id="counts" class="breakdown" aria-label="Your answers over the past six months"></section>
+      <button class="text-link" data-open="guide" id="scoring" aria-haspopup="dialog">How we work this out</button>
+      <section class="next-section">
+        <h2>What you can do next</h2>
+        <div id="advice"></div>
+      </section>
       <div class="result-actions">
         <button class="primary" data-open="review" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Review answers</button>
         <button data-open="restart" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Start over</button>
@@ -170,7 +164,8 @@
       </div>
       <details id="method">
         <summary>How your answers count</summary>
-        <p>Five questions explore inattention and five explore hyperactivity and impulsivity. A group stands out here if you pick “Often” or “Very often” at least three times in it. This is a way to describe your answers, not a clinical cut-off.</p>
+        <p>Each marker shows how often you noticed a difficulty over the past six months, from Never on the left to Very often on the right. Five questions explore inattention and five explore hyperactivity and impulsivity.</p>
+        <p>A group stands out here if you pick “Often” or “Very often” at least three times in it. This is a way to describe your answers, not a clinical cut-off.</p>
         <p>Skips don’t count as “Never”. If you answer fewer than three in either group, or if skips could change the pattern, we won’t draw a conclusion. Childhood and everyday impact give context, without adding points.</p>
       </details>
       <p><strong>Your answers stay in this tab.</strong> Refresh or close it to clear them. The quiz hasn’t been clinically validated and can’t diagnose ADHD. Speak to your GP if you have concerns.</p>

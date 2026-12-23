@@ -5,6 +5,11 @@ export const questions = [
   {
     group: 'attention',
     topic: 'Losing the thread',
+    trait: 'Losing the thread',
+    phrases: [
+      'lose track of what you’re reading',
+      'lose the thread of a conversation',
+    ],
     art: 'art/reading.webp',
     prompts: [
       'How often do you reach the end of a page and realise you’ve taken nothing in?',
@@ -20,6 +25,11 @@ export const questions = [
   {
     group: 'activity',
     topic: 'Feeling restless',
+    trait: 'Feeling restless',
+    phrases: [
+      'feel the urge to get up when you sit down to relax',
+      'feel restless even when you look still',
+    ],
     art: 'art/resting.webp',
     prompts: [
       'When you sit down to relax, how often do you feel an urge to get up and do something?',
@@ -35,6 +45,12 @@ export const questions = [
   {
     group: 'attention',
     topic: 'Finishing tasks',
+    trait: 'Unfinished tasks',
+    shortPhrases: ['leave tasks unfinished', 'switch tasks before finishing'],
+    phrases: [
+      'leave the last step of a task unfinished',
+      'start a new task before finishing the last one',
+    ],
     art: 'art/checklist.webp',
     prompts: [
       'The tricky part of a task is done. How often do you leave the last little step unfinished?',
@@ -50,6 +66,11 @@ export const questions = [
   {
     group: 'activity',
     topic: 'Jumping into conversations',
+    trait: 'Interrupting',
+    phrases: [
+      'jump in before someone finishes speaking',
+      'answer before you’ve heard the whole question',
+    ],
     art: 'art/talking.webp',
     prompts: [
       'When a thought pops into your head, how often do you jump in before someone finishes?',
@@ -65,6 +86,11 @@ export const questions = [
   {
     group: 'attention',
     topic: 'Organising steps',
+    trait: 'Trouble planning',
+    phrases: [
+      'find it hard to decide where to start',
+      'get the steps of a plan muddled',
+    ],
     art: 'art/juggling.webp',
     prompts: [
       'You have a few things to do. How often do you get stuck deciding where to start?',
@@ -80,6 +106,11 @@ export const questions = [
   {
     group: 'activity',
     topic: 'Fidgeting',
+    trait: 'Fidgeting',
+    phrases: [
+      'tap your feet or fidget with your hands',
+      'keep shifting in your seat',
+    ],
     art: 'art/fidgeting.webp',
     prompts: [
       'When you need to sit still, how often do you catch your feet tapping or your hands fidgeting?',
@@ -95,6 +126,11 @@ export const questions = [
   {
     group: 'attention',
     topic: 'Remembering plans',
+    trait: 'Forgetting plans',
+    phrases: [
+      'forget plans',
+      'remember an errand only after getting home',
+    ],
     art: 'art/reminder.webp',
     prompts: [
       'How often does a plan slip your mind as soon as you dismiss the reminder?',
@@ -105,11 +141,16 @@ export const questions = [
       'You walk past the postbox with a letter in your bag, then spot it when you get home.',
     ],
     insight: 'You can remember a plan perfectly when prompted and still miss the moment to act on it. Think about what happens with the reminders you normally use.',
-    tip: 'Put the cue where you can act on it. Set a reminder for when the phone line opens, or put the item you need to return by the door.',
+    tip: 'Set a reminder for a time when you can act on it. If you need to make an appointment, try setting one for the moment the phone line opens.',
   },
   {
     group: 'activity',
     topic: 'Waiting your turn',
+    trait: 'Difficulty waiting',
+    phrases: [
+      'find it hard to wait in a queue',
+      'find it hard to wait your turn in a group',
+    ],
     art: 'art/waiting.webp',
     prompts: [
       'The queue is moving. How often do you still find it hard to wait your turn?',
@@ -125,6 +166,11 @@ export const questions = [
   {
     group: 'attention',
     topic: 'Keeping track of things',
+    trait: 'Losing things',
+    phrases: [
+      'retrace your steps to find something you just had',
+      'have to hunt for things before leaving home',
+    ],
     art: 'art/keys.webp',
     prompts: [
       'How often do you retrace your steps for something you just had in your hand?',
@@ -140,6 +186,11 @@ export const questions = [
   {
     group: 'activity',
     topic: 'Acting on impulse',
+    trait: 'Acting on impulse',
+    phrases: [
+      'agree to plans before checking your other commitments',
+      'press “send” or “buy” before thinking it through',
+    ],
     art: 'art/button.webp',
     prompts: [
       'How often do you say yes to a plan before checking what you’ve already agreed to?',

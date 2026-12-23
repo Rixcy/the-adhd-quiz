@@ -1,5 +1,5 @@
 import { frequency, questions, settings } from './questions.js'
-import { reflections, summarise } from './results.js'
+import { summarise } from './results.js'
 
 const $ = id => document.getElementById(id)
 const total = questions.length
@@ -96,31 +96,52 @@ $('answer-form').addEventListener('submit', event => {
   if (!$('next').disabled) advance()
 })
 
-function countRow(label, group) {
-  const { answered, skipped, frequent, topics } = group
-  const count = answered ? `${frequent} of ${answered}` : 'No answers'
-  return `<div class="count">
-    <p><strong>${label}</strong><span>${count}</span></p>
-    <div class="ticks" aria-hidden="true">
-      ${'<span class="filled"></span>'.repeat(frequent)}
-      ${'<span></span>'.repeat(answered - frequent)}
-      ${'<span class="skipped"></span>'.repeat(skipped)}
-    </div>
-    ${frequent ? `<small>${topics.join(' · ')}</small>` : ''}
-  </div>`
+function traitRow({ trait, answer, frequent }) {
+  const skipped = answer === null
+  const marks = skipped ? '' : frequency.map((_, level) => {
+    if (level !== answer) return `<i class="${level < answer ? 'past' : ''}"></i>`
+    return `<i class="selected"><svg viewBox="0 0 48 48">
+      <use href="#ring" fill="url(#pencil)" stroke="currentColor" stroke-width="3.6"/>
+    </svg></i>`
+  }).join('')
+  const position = skipped ? '' : `style="--chosen: ${100 * answer / (frequency.length - 1)}%"`
+  return `<li class="trait${frequent ? ' frequent' : ''}">
+    <span class="topic">${trait}</span>
+    <span class="scale" aria-hidden="true" ${position}>${marks}</span>
+    <span class="response">${skipped ? 'Skipped' : frequency[answer]}</span>
+  </li>`
+}
+
+function traitGroup(label, { answered, frequent, skipped }, rows) {
+  const total = answered
+    ? `<strong>${frequent} of ${answered}</strong> ${answered === 1 ? 'situation' : 'situations'} came up often or very often.`
+    : 'No answers.'
+  return `<section>
+    <h2>${label}</h2>
+    <p>${total}${skipped ? ` ${skipped} skipped.` : ''}</p>
+    <ul class="answers">${rows.map(traitRow).join('')}</ul>
+  </section>`
 }
 
 function showResults() {
   const answers = responses.map(({ version, values }) => values[version])
-  const report = summarise(answers)
-  const reflection = reflections[report.pattern]
+  const report = summarise(answers, responses.map(response => response.version))
+  const { title, highlight, detail } = report.reflection
   $('answered').textContent = `${report.answered} of ${total} answered`
-  $('result-title').textContent = reflection.title
-  $('reflection').textContent = reflection.detail
-  $('counts').innerHTML = countRow('Inattention', report.attention)
-    + countRow('Hyperactivity & impulsivity', report.activity)
-  $('advice').innerHTML = `<h3>${report.next.title}</h3><p>${report.next.text}</p>`
-    + report.tips.map(item => `<h3>${item.topic} <span>· ${frequency[item.answer]}</span></h3><p>${item.tip}</p>`).join('')
+  $('result-title').textContent = title
+  if (highlight) {
+    const accent = document.createElement('span')
+    accent.textContent = highlight
+    $('result-title').append(' ', accent)
+  }
+  $('reflection').textContent = detail
+  $('counts').innerHTML = traitGroup('Inattention', report.attention, report.traits.attention)
+    + traitGroup('Hyperactivity & impulsivity', report.activity, report.traits.activity)
+  const tips = report.tips.map(item =>
+    `<h3>${item.topic} <span>· ${frequency[item.answer]}</span></h3><p>${item.tip}</p>`
+  ).join('')
+  $('advice').innerHTML = `<div><h3>${report.next.title}</h3><p>${report.next.text}</p></div>`
+    + (tips ? `<div>${tips}</div>` : '')
   $('answer-list').innerHTML = answers.map((answer, i) => {
     const label = answer === null ? 'Skipped' : Array.isArray(answer) ? answer.join(', ') : frequency[answer]
     return `<li><a href="#q${i + 1}">
