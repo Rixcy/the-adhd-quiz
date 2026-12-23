@@ -20,4 +20,6 @@ Five questions explore inattention and five explore hyperactivity and impulsivit
 
 The results highlight a group when at least three of its five situations come up often or very often. This describes a majority of the examples in the quiz, not a clinical threshold. Skips stay out of the counts. If either group has fewer than three answers, or the missing answers could change which groups stand out, the quiz leaves the comparison open.
 
+The results explain the pattern with examples from the wording you chose. Each trait has a marker and a text label showing your answer from Never to Very often. Skipped questions have no marker. The scales describe frequency only. They don’t measure severity or the probability of ADHD. Use **Review answers** to change an answer and see the updated explanation.
+
 Open **Sources** in the quiz for the NHS, NICE, Royal College of Psychiatrists and NIMH guidance and research on the limits of brief questionnaires. The scenarios and counting method are original to this project.
