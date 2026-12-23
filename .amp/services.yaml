@@ -1,0 +1,8 @@
+services:
+  quiz:
+    command: python3 -m http.server "$PORT" --directory site
+    health: /
+    review: false
+    portal:
+      title: The ADHD Quiz
+      url: /

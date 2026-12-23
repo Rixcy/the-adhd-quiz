@@ -1,0 +1,9 @@
+{
+  "name": "the-adhd-quiz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server --directory site",
+    "test": "node --test"
+  }
+}

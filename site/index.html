@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Reflect on focus, restlessness and impulsivity in 12 everyday situations. A free, private quiz for adults, with examples and next steps. It cannot diagnose ADHD.">
+  <title>The ADHD Quiz</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.2.7-1.5.8-1.5 2.1m0 3.2v.1"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5m0-9V8"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4.6v1.8"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 16c0-3-4-3.4-4-8a7 7 0 1 1 14 0c0 4.6-4 5-4 8zM9 19h6m-5 3h4"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7.5 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.2m4-5.6C15.5 7.4 17 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8q1-1-1-3l-1-1q-2-2-3-1ZM14 5l5 5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 5L19 7"/></symbol>
+    <symbol id="house" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 5 20 0m-10 1v3"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C6 16 2 13 2 9a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 4-4 7-10 12Z"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M8 12h8"/></symbol>
+    <defs>
+      <path id="ring" d="M24 3C36 2 45 12 45 24S36 46 24 45 3 36 3 24 11 4 24 3Z"/>
+      <clipPath id="disc"><use href="#ring"/></clipPath>
+      <pattern id="pencil" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path fill="var(--violet)" d="M0 0h48v48H0z"/>
+        <path fill="none" stroke="var(--lilac)" stroke-width="1.25" d="M0 11 29-1 1 17 40 1 1 24 46 4 1 32 47 10 2 38 47 17 5 45 48 25 11 48 45 32 24 48"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <header class="page-width">
+    <a class="brand" href="#home" aria-label="The ADHD Quiz home">
+      <img src="art/mark.svg" alt="" width="52" height="47">
+      The ADHD Quiz
+    </a>
+    <nav aria-label="About the quiz">
+      <button data-open="sources" class="source-link" aria-label="Sources" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Sources</span>
+      </button>
+      <button data-open="guide" class="outline" aria-label="How it works" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#help"/></svg><span>How it works</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page-width">
+      <div class="intro">
+        <h1 tabindex="-1">Could it be<br>
+          <span class="marked">ADHD?<svg class="underline" aria-hidden="true" viewBox="0 0 348 32" preserveAspectRatio="none">
+            <path d="M1 22C60 6 188-3 266 3c39 2 82 11 81 16-1 4-22 1-35 0 6 1 16 4 13 6-2 3-39-3-69-4C166 16 65 23 7 31L22 26C8 28-5 29 1 22Z"/>
+            <path d="M21 27Q184-1 343 20M67 15Q206-6 321 12" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg><svg class="rays" viewBox="0 0 53 53" aria-hidden="true">
+            <path d="M3 23Q8 10 12 5M17 32Q31 18 42 13M24 46Q37 41 49 41"/>
+          </svg></span>
+        </h1>
+        <p class="intro-copy">Explore how focus, restlessness and impulsivity show up in your everyday life.</p>
+        <ul class="facts" aria-label="Quiz details">
+          <li>
+            <svg class="icon" viewBox="0 0 28 28" aria-hidden="true">
+              <g transform="rotate(-7 14 14)"><rect x="5" y="4" width="18" height="21" rx="3" fill="var(--lilac)"/><rect x="10" y="2" width="8" height="5" rx="1.5" fill="var(--paper)"/><path d="m9 12 1.5 1.5L13 11m2 1.5h4m-10 6 1.5 1.5L13 17m2 1.5h4"/></g>
+            </svg>
+            <span id="length">12 questions</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="14" r="11" fill="var(--yellow)"/><path d="m14 7-.4 7 5 3"/>
+            </svg>
+            ~3 minutes
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 28 28" aria-hidden="true">
+              <circle cx="14" cy="8" r="5" fill="var(--mint)"/><path fill="var(--mint)" d="M4 24q0-9 10-9t10 9q-9 2-20 0Z"/>
+            </svg>
+            Adults 18+
+          </li>
+        </ul>
+        <div class="launch">
+          <a href="#q1" class="primary" id="start"><span>Start the quiz</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <span class="note">
+            <svg viewBox="0 0 64 34" aria-hidden="true"><path d="M62 4C53 25 27 31 3 16m0 0 13-3M3 16l6 12"/></svg>
+            Free. No sign-up!
+          </span>
+        </div>
+        <noscript>This quiz needs JavaScript to work. It runs entirely in your browser.</noscript>
+      </div>
+      <img class="hero illustration" src="art/wander.webp" width="1351" height="1164" fetchpriority="high" alt="A purple scribble in orange trainers follows a butterfly.">
+    </section>
+
+    <section id="quiz" class="page-width" hidden>
+      <div class="progress">
+        <p id="position"></p>
+        <div id="track" aria-hidden="true"></div>
+      </div>
+      <div class="scenario">
+        <div class="question-copy">
+          <p class="byline" id="period"></p>
+          <h1 id="prompt" tabindex="-1" aria-describedby="position period"></h1>
+          <div class="helpers">
+            <button data-open="examples" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#bulb"/></svg>See examples</button>
+            <button id="change"><svg class="icon" aria-hidden="true"><use href="#shuffle"/></svg><span>Change question</span></button>
+          </div>
+        </div>
+        <img class="illustration" id="scene" alt="" width="225" height="225">
+      </div>
+      <form id="answer-form" autocomplete="off">
+        <fieldset id="choices" aria-labelledby="prompt" aria-describedby="period"></fieldset>
+        <div class="controls">
+          <a id="back" href="#home"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span>Back</span></a>
+          <button type="button" id="skip"><span>Not sure?</span> <u>Skip</u></button>
+          <button type="submit" id="next" class="primary" disabled><span>Next</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <section id="results" class="page-width" hidden>
+      <div class="summary">
+        <div>
+          <p class="byline">Your results <span id="answered"></span></p>
+          <h1 tabindex="-1" id="result-title"></h1>
+          <p id="reflection"></p>
+        </div>
+        <img class="illustration" src="art/map.webp" alt="" width="172" height="188">
+      </div>
+      <p class="caution"><strong>This can’t confirm or rule out ADHD.</strong> Stress, poor sleep, anxiety and depression can cause similar difficulties. Only a trained specialist can diagnose ADHD.</p>
+      <div class="breakdown">
+        <div>
+          <h2>Your answers</h2>
+          <p>These counts show what you marked <strong>Often</strong> or <strong>Very often</strong>. We left out skips.</p>
+          <div id="counts"></div>
+          <button class="text-link" data-open="guide" id="scoring" aria-haspopup="dialog">How we work this out</button>
+        </div>
+        <div>
+          <h2>What you can do next</h2>
+          <div id="advice"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="primary" data-open="review" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#edit"/></svg>Review answers</button>
+        <button data-open="restart" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Start over</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-width">
+    <p><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span><strong>For self-reflection only.</strong> This isn’t a diagnosis or medical report. Talk to your GP before making health decisions.</span></p>
+    <p><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Your answers stay in this tab</p>
+  </footer>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="sheet">
+      <button class="close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="guide-title">How it works</h2>
+      <div id="guide-intro">
+        <p>This free quiz is for adults aged 18 and over. There are 12 questions, no timer and no sign-up.</p>
+        <h3>Think about everyday life</h3>
+        <p>Pick the frequency that fits the past six months, with your usual routines and support. We’ll also ask about childhood and daily life.</p>
+        <h3>Stuck on a question?</h3>
+        <p>See examples, try a different situation or skip it. Only the version you settle on counts. You can review your answers at the end.</p>
+      </div>
+      <details id="method">
+        <summary>How your answers count</summary>
+        <p>Five questions explore inattention and five explore hyperactivity and impulsivity. A group stands out here if you pick “Often” or “Very often” at least three times in it. This is a way to describe your answers, not a clinical cut-off.</p>
+        <p>Skips don’t count as “Never”. If you answer fewer than three in either group, or if skips could change the pattern, we won’t draw a conclusion. Childhood and everyday impact give context, without adding points.</p>
+      </details>
+      <p><strong>Your answers stay in this tab.</strong> Refresh or close it to clear them. The quiz hasn’t been clinically validated and can’t diagnose ADHD. Speak to your GP if you have concerns.</p>
+      <button class="primary" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="sources" aria-labelledby="sources-title">
+    <div class="sheet">
+      <button class="close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="sources-title">Behind the quiz</h2>
+      <p>ADHD can affect attention, activity and impulse control. Specialists look for difficulties that started in childhood, persist over time and affect daily life in more than one setting.</p>
+      <details>
+        <summary>Three ways ADHD can show up</summary>
+        <p><strong>Inattentive:</strong> losing focus, forgetting plans or struggling to organise tasks. These can be easy to miss from the outside.</p>
+        <p><strong>Hyperactive-impulsive:</strong> feeling restless, struggling to wait or acting before thinking things through.</p>
+        <p><strong>Combined:</strong> difficulties from both groups. How they show up can change with age, demands and support.</p>
+      </details>
+      <h3>Sources and further reading</h3>
+      <p>These sources informed the topics and advice. The questions and counting method are original to this quiz. They aren’t a validated screening test.</p>
+      <ul class="sources">
+        <li><a href="https://www.nhs.uk/conditions/adhd-adults/" target="_blank" rel="noreferrer">NHS<span>Adult ADHD, GP appointments and support</span></a></li>
+        <li><a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations#diagnosis" target="_blank" rel="noreferrer">NICE guideline NG87<span>Why rating scales alone can’t diagnose ADHD</span></a></li>
+        <li><a href="https://www.rcpsych.ac.uk/patients-and-carers/mental-illnesses-and-mental-health-problems/adhd-in-adults" target="_blank" rel="noreferrer">Royal College of Psychiatrists<span>Everyday experiences and coping strategies</span></a></li>
+        <li><a href="https://www.nimh.nih.gov/health/publications/attention-deficit-hyperactivity-disorder-what-you-need-to-know" target="_blank" rel="noreferrer">National Institute of Mental Health<span>Presentations, timing and other explanations</span></a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7116749/" target="_blank" rel="noreferrer">Chamberlain and colleagues (2021)<span>Limits of brief ADHD questionnaires</span></a></li>
+      </ul>
+      <button class="primary" data-close>Got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="examples" aria-labelledby="example-title">
+    <div class="sheet">
+      <button class="close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="example-title"></h2>
+      <ul id="situations"></ul>
+      <h3>What this explores</h3>
+      <p id="insight"></p>
+      <button class="primary" data-close>Back to question</button>
+    </div>
+  </dialog>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <div class="sheet">
+      <button class="close" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="review-title">Your answers</h2>
+      <p>Choose a question to revisit it and update your results.</p>
+      <ol id="answer-list"></ol>
+      <button class="primary" data-close>Back to results</button>
+    </div>
+  </dialog>
+
+  <dialog id="restart" aria-labelledby="restart-title">
+    <div class="sheet">
+      <h2 id="restart-title">Start again?</h2>
+      <p>This clears your answers and takes you back to the first question.</p>
+      <div class="result-actions">
+        <button class="outline" data-close>Keep results</button>
+        <button class="primary" id="clear">Start again</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
