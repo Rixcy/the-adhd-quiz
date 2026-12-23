@@ -8,6 +8,12 @@ Serve `site/` with a static web server. `npm start` runs Python 3’s HTTP serve
 
 The page keeps answers in memory only. Refreshing or closing the tab clears them. The site serves its own illustrations and fonts and has no analytics, account system or submission endpoint.
 
+## Deploy to Cloudflare Workers
+
+Use Node.js 22.19 or later and run `npm ci`. Run `npm run preview` to try the Worker locally or `npm run deploy -- --dry-run` to check the upload without publishing.
+
+Run `npx wrangler login` and confirm the account with `npx wrangler whoami`. Then run `npm run deploy` to test the quiz and publish only `site/` to the `the-adhd-quiz` Worker on `workers.dev`.
+
 ## How the reflection works
 
 Five questions explore inattention and five explore hyperactivity and impulsivity over six months. Each has two everyday scenarios. Only the chosen version counts. Two more questions ask about childhood and day-to-day impact to guide the next steps.

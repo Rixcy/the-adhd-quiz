@@ -1,3 +1,6 @@
 .amp/portals/
 .amp/in/
 node_modules/
+.wrangler/
+.dev.vars*
+.env*

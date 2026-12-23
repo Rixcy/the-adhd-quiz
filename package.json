@@ -4,6 +4,11 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server --directory site",
-    "test": "node --test"
+    "test": "node --test",
+    "preview": "wrangler dev",
+    "deploy": "npm test && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
